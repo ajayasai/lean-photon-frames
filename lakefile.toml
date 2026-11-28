@@ -1,0 +1,12 @@
+name = "photon"
+version = "0.1.0"
+defaultTargets = ["Photon"]
+
+[[require]]
+name = "bvs"
+git = "https://github.com/tejasvi/native-trust.git"
+rev = "903d989f4b1057ab97c7ed5b7cd7bd78e4c3bc28"
+subDir = "addons/bvs"
+
+[[lean_lib]]
+name = "Photon"
