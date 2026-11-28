@@ -32,13 +32,23 @@ module ph_crc (
     input wire [31:0] data,
     output wire [15:0] updated_crc
 );
-    wire [15:0] remainder [0:32];
-    assign remainder[0] = crc;
-    genvar n;
-    generate for (n = 0; n < 32; n = n + 1) begin : stages
-        wire feedback = remainder[n][15] ^ data[31-n];
-        wire [15:0] shifted = {remainder[n][14:0], 1'b0};
-        assign remainder[n+1] = shifted ^ (feedback ? 16'h1021 : 16'd0);
-    end endgenerate
-    assign updated_crc = remainder[32];
+    // The upper sixteen input columns equal the initial-remainder columns.
+    wire [31:0] x = {crc ^ data[31:16], data[15:0]};
+    // A balanced XOR tree for each output selects the input columns of the polynomial map.
+    assign updated_crc[0] = (((x[0] ^ x[4]) ^ (x[8] ^ (x[11] ^ x[12]))) ^ ((x[19] ^ (x[20] ^ x[22])) ^ (x[26] ^ (x[27] ^ x[28]))));
+    assign updated_crc[1] = (((x[1] ^ x[5]) ^ (x[9] ^ (x[12] ^ x[13]))) ^ ((x[20] ^ (x[21] ^ x[23])) ^ (x[27] ^ (x[28] ^ x[29]))));
+    assign updated_crc[2] = (((x[2] ^ x[6]) ^ (x[10] ^ (x[13] ^ x[14]))) ^ ((x[21] ^ (x[22] ^ x[24])) ^ (x[28] ^ (x[29] ^ x[30]))));
+    assign updated_crc[3] = (((x[3] ^ x[7]) ^ (x[11] ^ (x[14] ^ x[15]))) ^ ((x[22] ^ (x[23] ^ x[25])) ^ (x[29] ^ (x[30] ^ x[31]))));
+    assign updated_crc[4] = (((x[4] ^ x[8]) ^ (x[12] ^ (x[15] ^ x[16]))) ^ ((x[23] ^ x[24]) ^ (x[26] ^ (x[30] ^ x[31]))));
+    assign updated_crc[5] = ((((x[0] ^ x[4]) ^ (x[5] ^ x[8])) ^ ((x[9] ^ x[11]) ^ (x[12] ^ (x[13] ^ x[16])))) ^ (((x[17] ^ x[19]) ^ (x[20] ^ x[22])) ^ ((x[24] ^ x[25]) ^ (x[26] ^ (x[28] ^ x[31])))));
+    assign updated_crc[6] = ((((x[1] ^ x[5]) ^ (x[6] ^ x[9])) ^ ((x[10] ^ x[12]) ^ (x[13] ^ x[14]))) ^ (((x[17] ^ x[18]) ^ (x[20] ^ x[21])) ^ ((x[23] ^ x[25]) ^ (x[26] ^ (x[27] ^ x[29])))));
+    assign updated_crc[7] = ((((x[2] ^ x[6]) ^ (x[7] ^ x[10])) ^ ((x[11] ^ x[13]) ^ (x[14] ^ x[15]))) ^ (((x[18] ^ x[19]) ^ (x[21] ^ x[22])) ^ ((x[24] ^ x[26]) ^ (x[27] ^ (x[28] ^ x[30])))));
+    assign updated_crc[8] = ((((x[3] ^ x[7]) ^ (x[8] ^ x[11])) ^ ((x[12] ^ x[14]) ^ (x[15] ^ x[16]))) ^ (((x[19] ^ x[20]) ^ (x[22] ^ x[23])) ^ ((x[25] ^ x[27]) ^ (x[28] ^ (x[29] ^ x[31])))));
+    assign updated_crc[9] = ((((x[4] ^ x[8]) ^ (x[9] ^ x[12])) ^ ((x[13] ^ x[15]) ^ (x[16] ^ x[17]))) ^ (((x[20] ^ x[21]) ^ (x[23] ^ x[24])) ^ ((x[26] ^ x[28]) ^ (x[29] ^ x[30]))));
+    assign updated_crc[10] = ((((x[5] ^ x[9]) ^ (x[10] ^ x[13])) ^ ((x[14] ^ x[16]) ^ (x[17] ^ x[18]))) ^ (((x[21] ^ x[22]) ^ (x[24] ^ x[25])) ^ ((x[27] ^ x[29]) ^ (x[30] ^ x[31]))));
+    assign updated_crc[11] = (((x[6] ^ (x[10] ^ x[11])) ^ ((x[14] ^ x[15]) ^ (x[17] ^ x[18]))) ^ (((x[19] ^ x[22]) ^ (x[23] ^ x[25])) ^ ((x[26] ^ x[28]) ^ (x[30] ^ x[31]))));
+    assign updated_crc[12] = (((x[0] ^ (x[4] ^ x[7])) ^ (x[8] ^ (x[15] ^ x[16]))) ^ ((x[18] ^ (x[22] ^ x[23])) ^ ((x[24] ^ x[28]) ^ (x[29] ^ x[31]))));
+    assign updated_crc[13] = (((x[1] ^ (x[5] ^ x[8])) ^ (x[9] ^ (x[16] ^ x[17]))) ^ ((x[19] ^ (x[23] ^ x[24])) ^ (x[25] ^ (x[29] ^ x[30]))));
+    assign updated_crc[14] = (((x[2] ^ (x[6] ^ x[9])) ^ (x[10] ^ (x[17] ^ x[18]))) ^ ((x[20] ^ (x[24] ^ x[25])) ^ (x[26] ^ (x[30] ^ x[31]))));
+    assign updated_crc[15] = (((x[3] ^ x[7]) ^ (x[10] ^ (x[11] ^ x[18]))) ^ ((x[19] ^ (x[21] ^ x[25])) ^ (x[26] ^ (x[27] ^ x[31]))));
 endmodule

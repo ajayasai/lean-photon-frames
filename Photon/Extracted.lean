@@ -44,103 +44,210 @@ def ph_bin
 
 def ph_crc
     («crc» : BitVec 16) («data» : BitVec 32) : BitVec 16 :=
-  let w0 : BitVec 1 := (BitVec.extractLsb' 15 1 «crc») ^^^ (BitVec.extractLsb' 31 1 «data»)
-  let w1 : BitVec 16 := if w0 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w2 : BitVec 16 := ((BitVec.extractLsb' 0 15 «crc») ++ (0 : BitVec 1)) ^^^ w1
-  let w3 : BitVec 1 := (BitVec.extractLsb' 15 1 w2) ^^^ (BitVec.extractLsb' 30 1 «data»)
-  let w4 : BitVec 16 := if w3 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w5 : BitVec 16 := ((BitVec.extractLsb' 0 15 w2) ++ (0 : BitVec 1)) ^^^ w4
-  let w6 : BitVec 1 := (BitVec.extractLsb' 15 1 w5) ^^^ (BitVec.extractLsb' 29 1 «data»)
-  let w7 : BitVec 16 := if w6 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w8 : BitVec 16 := ((BitVec.extractLsb' 0 15 w5) ++ (0 : BitVec 1)) ^^^ w7
-  let w9 : BitVec 1 := (BitVec.extractLsb' 15 1 w8) ^^^ (BitVec.extractLsb' 28 1 «data»)
-  let w10 : BitVec 16 := if w9 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w11 : BitVec 16 := ((BitVec.extractLsb' 0 15 w8) ++ (0 : BitVec 1)) ^^^ w10
-  let w12 : BitVec 1 := (BitVec.extractLsb' 15 1 w11) ^^^ (BitVec.extractLsb' 27 1 «data»)
-  let w13 : BitVec 16 := if w12 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w14 : BitVec 16 := ((BitVec.extractLsb' 0 15 w11) ++ (0 : BitVec 1)) ^^^ w13
-  let w15 : BitVec 1 := (BitVec.extractLsb' 15 1 w14) ^^^ (BitVec.extractLsb' 26 1 «data»)
-  let w16 : BitVec 16 := if w15 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w17 : BitVec 16 := ((BitVec.extractLsb' 0 15 w14) ++ (0 : BitVec 1)) ^^^ w16
-  let w18 : BitVec 1 := (BitVec.extractLsb' 15 1 w17) ^^^ (BitVec.extractLsb' 25 1 «data»)
-  let w19 : BitVec 16 := if w18 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w20 : BitVec 16 := ((BitVec.extractLsb' 0 15 w17) ++ (0 : BitVec 1)) ^^^ w19
-  let w21 : BitVec 1 := (BitVec.extractLsb' 15 1 w20) ^^^ (BitVec.extractLsb' 24 1 «data»)
-  let w22 : BitVec 16 := if w21 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w23 : BitVec 16 := ((BitVec.extractLsb' 0 15 w20) ++ (0 : BitVec 1)) ^^^ w22
-  let w24 : BitVec 1 := (BitVec.extractLsb' 15 1 w23) ^^^ (BitVec.extractLsb' 23 1 «data»)
-  let w25 : BitVec 16 := if w24 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w26 : BitVec 16 := ((BitVec.extractLsb' 0 15 w23) ++ (0 : BitVec 1)) ^^^ w25
-  let w27 : BitVec 1 := (BitVec.extractLsb' 15 1 w26) ^^^ (BitVec.extractLsb' 22 1 «data»)
-  let w28 : BitVec 16 := if w27 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w29 : BitVec 16 := ((BitVec.extractLsb' 0 15 w26) ++ (0 : BitVec 1)) ^^^ w28
-  let w30 : BitVec 1 := (BitVec.extractLsb' 15 1 w29) ^^^ (BitVec.extractLsb' 21 1 «data»)
-  let w31 : BitVec 16 := if w30 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w32 : BitVec 16 := ((BitVec.extractLsb' 0 15 w29) ++ (0 : BitVec 1)) ^^^ w31
-  let w33 : BitVec 1 := (BitVec.extractLsb' 15 1 w32) ^^^ (BitVec.extractLsb' 20 1 «data»)
-  let w34 : BitVec 16 := if w33 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w35 : BitVec 16 := ((BitVec.extractLsb' 0 15 w32) ++ (0 : BitVec 1)) ^^^ w34
-  let w36 : BitVec 1 := (BitVec.extractLsb' 15 1 w35) ^^^ (BitVec.extractLsb' 19 1 «data»)
-  let w37 : BitVec 16 := if w36 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w38 : BitVec 16 := ((BitVec.extractLsb' 0 15 w35) ++ (0 : BitVec 1)) ^^^ w37
-  let w39 : BitVec 1 := (BitVec.extractLsb' 15 1 w38) ^^^ (BitVec.extractLsb' 18 1 «data»)
-  let w40 : BitVec 16 := if w39 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w41 : BitVec 16 := ((BitVec.extractLsb' 0 15 w38) ++ (0 : BitVec 1)) ^^^ w40
-  let w42 : BitVec 1 := (BitVec.extractLsb' 15 1 w41) ^^^ (BitVec.extractLsb' 17 1 «data»)
-  let w43 : BitVec 16 := if w42 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w44 : BitVec 16 := ((BitVec.extractLsb' 0 15 w41) ++ (0 : BitVec 1)) ^^^ w43
-  let w45 : BitVec 1 := (BitVec.extractLsb' 15 1 w44) ^^^ (BitVec.extractLsb' 16 1 «data»)
-  let w46 : BitVec 16 := if w45 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w47 : BitVec 16 := ((BitVec.extractLsb' 0 15 w44) ++ (0 : BitVec 1)) ^^^ w46
-  let w48 : BitVec 1 := (BitVec.extractLsb' 15 1 w47) ^^^ (BitVec.extractLsb' 15 1 «data»)
-  let w49 : BitVec 16 := if w48 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w50 : BitVec 16 := ((BitVec.extractLsb' 0 15 w47) ++ (0 : BitVec 1)) ^^^ w49
-  let w51 : BitVec 1 := (BitVec.extractLsb' 15 1 w50) ^^^ (BitVec.extractLsb' 14 1 «data»)
-  let w52 : BitVec 16 := if w51 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w53 : BitVec 16 := ((BitVec.extractLsb' 0 15 w50) ++ (0 : BitVec 1)) ^^^ w52
-  let w54 : BitVec 1 := (BitVec.extractLsb' 15 1 w53) ^^^ (BitVec.extractLsb' 13 1 «data»)
-  let w55 : BitVec 16 := if w54 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w56 : BitVec 16 := ((BitVec.extractLsb' 0 15 w53) ++ (0 : BitVec 1)) ^^^ w55
-  let w57 : BitVec 1 := (BitVec.extractLsb' 15 1 w56) ^^^ (BitVec.extractLsb' 12 1 «data»)
-  let w58 : BitVec 16 := if w57 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w59 : BitVec 16 := ((BitVec.extractLsb' 0 15 w56) ++ (0 : BitVec 1)) ^^^ w58
-  let w60 : BitVec 1 := (BitVec.extractLsb' 15 1 w59) ^^^ (BitVec.extractLsb' 11 1 «data»)
-  let w61 : BitVec 16 := if w60 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w62 : BitVec 16 := ((BitVec.extractLsb' 0 15 w59) ++ (0 : BitVec 1)) ^^^ w61
-  let w63 : BitVec 1 := (BitVec.extractLsb' 15 1 w62) ^^^ (BitVec.extractLsb' 10 1 «data»)
-  let w64 : BitVec 16 := if w63 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w65 : BitVec 16 := ((BitVec.extractLsb' 0 15 w62) ++ (0 : BitVec 1)) ^^^ w64
-  let w66 : BitVec 1 := (BitVec.extractLsb' 15 1 w65) ^^^ (BitVec.extractLsb' 9 1 «data»)
-  let w67 : BitVec 16 := if w66 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w68 : BitVec 16 := ((BitVec.extractLsb' 0 15 w65) ++ (0 : BitVec 1)) ^^^ w67
-  let w69 : BitVec 1 := (BitVec.extractLsb' 15 1 w68) ^^^ (BitVec.extractLsb' 8 1 «data»)
-  let w70 : BitVec 16 := if w69 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w71 : BitVec 16 := ((BitVec.extractLsb' 0 15 w68) ++ (0 : BitVec 1)) ^^^ w70
-  let w72 : BitVec 1 := (BitVec.extractLsb' 15 1 w71) ^^^ (BitVec.extractLsb' 7 1 «data»)
-  let w73 : BitVec 16 := if w72 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w74 : BitVec 16 := ((BitVec.extractLsb' 0 15 w71) ++ (0 : BitVec 1)) ^^^ w73
-  let w75 : BitVec 1 := (BitVec.extractLsb' 15 1 w74) ^^^ (BitVec.extractLsb' 6 1 «data»)
-  let w76 : BitVec 16 := if w75 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w77 : BitVec 16 := ((BitVec.extractLsb' 0 15 w74) ++ (0 : BitVec 1)) ^^^ w76
-  let w78 : BitVec 1 := (BitVec.extractLsb' 15 1 w77) ^^^ (BitVec.extractLsb' 5 1 «data»)
-  let w79 : BitVec 16 := if w78 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w80 : BitVec 16 := ((BitVec.extractLsb' 0 15 w77) ++ (0 : BitVec 1)) ^^^ w79
-  let w81 : BitVec 1 := (BitVec.extractLsb' 15 1 w80) ^^^ (BitVec.extractLsb' 4 1 «data»)
-  let w82 : BitVec 16 := if w81 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w83 : BitVec 16 := ((BitVec.extractLsb' 0 15 w80) ++ (0 : BitVec 1)) ^^^ w82
-  let w84 : BitVec 1 := (BitVec.extractLsb' 15 1 w83) ^^^ (BitVec.extractLsb' 3 1 «data»)
-  let w85 : BitVec 16 := if w84 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w86 : BitVec 16 := ((BitVec.extractLsb' 0 15 w83) ++ (0 : BitVec 1)) ^^^ w85
-  let w87 : BitVec 1 := (BitVec.extractLsb' 15 1 w86) ^^^ (BitVec.extractLsb' 2 1 «data»)
-  let w88 : BitVec 16 := if w87 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w89 : BitVec 16 := ((BitVec.extractLsb' 0 15 w86) ++ (0 : BitVec 1)) ^^^ w88
-  let w90 : BitVec 1 := (BitVec.extractLsb' 15 1 w89) ^^^ (BitVec.extractLsb' 1 1 «data»)
-  let w91 : BitVec 16 := if w90 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w92 : BitVec 16 := ((BitVec.extractLsb' 0 15 w89) ++ (0 : BitVec 1)) ^^^ w91
-  let w93 : BitVec 1 := (BitVec.extractLsb' 15 1 w92) ^^^ (BitVec.extractLsb' 0 1 «data»)
-  let w94 : BitVec 16 := if w93 = 1 then (4129 : BitVec 16) else (0 : BitVec 16)
-  let w95 : BitVec 16 := ((BitVec.extractLsb' 0 15 w92) ++ (0 : BitVec 1)) ^^^ w94
-  w95
+  let w0 : BitVec 1 := (BitVec.extractLsb' 0 1 «data») ^^^ (BitVec.extractLsb' 4 1 «data»)
+  let w1 : BitVec 1 := (BitVec.extractLsb' 11 1 «data») ^^^ (BitVec.extractLsb' 12 1 «data»)
+  let w2 : BitVec 1 := (BitVec.extractLsb' 8 1 «data») ^^^ w1
+  let w3 : BitVec 1 := w0 ^^^ w2
+  let w4 : BitVec 16 := «crc» ^^^ (BitVec.extractLsb' 16 16 «data»)
+  let w5 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ (BitVec.extractLsb' 6 1 w4)
+  let w6 : BitVec 1 := (BitVec.extractLsb' 3 1 w4) ^^^ w5
+  let w7 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ (BitVec.extractLsb' 12 1 w4)
+  let w8 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w7
+  let w9 : BitVec 1 := w6 ^^^ w8
+  let w10 : BitVec 1 := w3 ^^^ w9
+  let w11 : BitVec 1 := (BitVec.extractLsb' 1 1 «data») ^^^ (BitVec.extractLsb' 5 1 «data»)
+  let w12 : BitVec 1 := (BitVec.extractLsb' 12 1 «data») ^^^ (BitVec.extractLsb' 13 1 «data»)
+  let w13 : BitVec 1 := (BitVec.extractLsb' 9 1 «data») ^^^ w12
+  let w14 : BitVec 1 := w11 ^^^ w13
+  let w15 : BitVec 1 := (BitVec.extractLsb' 5 1 w4) ^^^ (BitVec.extractLsb' 7 1 w4)
+  let w16 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ w15
+  let w17 : BitVec 1 := (BitVec.extractLsb' 12 1 w4) ^^^ (BitVec.extractLsb' 13 1 w4)
+  let w18 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ w17
+  let w19 : BitVec 1 := w16 ^^^ w18
+  let w20 : BitVec 1 := w14 ^^^ w19
+  let w21 : BitVec 1 := (BitVec.extractLsb' 2 1 «data») ^^^ (BitVec.extractLsb' 6 1 «data»)
+  let w22 : BitVec 1 := (BitVec.extractLsb' 13 1 «data») ^^^ (BitVec.extractLsb' 14 1 «data»)
+  let w23 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ w22
+  let w24 : BitVec 1 := w21 ^^^ w23
+  let w25 : BitVec 1 := (BitVec.extractLsb' 6 1 w4) ^^^ (BitVec.extractLsb' 8 1 w4)
+  let w26 : BitVec 1 := (BitVec.extractLsb' 5 1 w4) ^^^ w25
+  let w27 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ (BitVec.extractLsb' 14 1 w4)
+  let w28 : BitVec 1 := (BitVec.extractLsb' 12 1 w4) ^^^ w27
+  let w29 : BitVec 1 := w26 ^^^ w28
+  let w30 : BitVec 1 := w24 ^^^ w29
+  let w31 : BitVec 1 := (BitVec.extractLsb' 3 1 «data») ^^^ (BitVec.extractLsb' 7 1 «data»)
+  let w32 : BitVec 1 := (BitVec.extractLsb' 14 1 «data») ^^^ (BitVec.extractLsb' 15 1 «data»)
+  let w33 : BitVec 1 := (BitVec.extractLsb' 11 1 «data») ^^^ w32
+  let w34 : BitVec 1 := w31 ^^^ w33
+  let w35 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w36 : BitVec 1 := (BitVec.extractLsb' 6 1 w4) ^^^ w35
+  let w37 : BitVec 1 := (BitVec.extractLsb' 14 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w38 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ w37
+  let w39 : BitVec 1 := w36 ^^^ w38
+  let w40 : BitVec 1 := w34 ^^^ w39
+  let w41 : BitVec 1 := (BitVec.extractLsb' 4 1 «data») ^^^ (BitVec.extractLsb' 8 1 «data»)
+  let w42 : BitVec 1 := (BitVec.extractLsb' 15 1 «data») ^^^ (BitVec.extractLsb' 0 1 w4)
+  let w43 : BitVec 1 := (BitVec.extractLsb' 12 1 «data») ^^^ w42
+  let w44 : BitVec 1 := w41 ^^^ w43
+  let w45 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 8 1 w4)
+  let w46 : BitVec 1 := (BitVec.extractLsb' 14 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w47 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w46
+  let w48 : BitVec 1 := w45 ^^^ w47
+  let w49 : BitVec 1 := w44 ^^^ w48
+  let w50 : BitVec 1 := (BitVec.extractLsb' 0 1 «data») ^^^ (BitVec.extractLsb' 4 1 «data»)
+  let w51 : BitVec 1 := (BitVec.extractLsb' 5 1 «data») ^^^ (BitVec.extractLsb' 8 1 «data»)
+  let w52 : BitVec 1 := w50 ^^^ w51
+  let w53 : BitVec 1 := (BitVec.extractLsb' 9 1 «data») ^^^ (BitVec.extractLsb' 11 1 «data»)
+  let w54 : BitVec 1 := (BitVec.extractLsb' 13 1 «data») ^^^ (BitVec.extractLsb' 0 1 w4)
+  let w55 : BitVec 1 := (BitVec.extractLsb' 12 1 «data») ^^^ w54
+  let w56 : BitVec 1 := w53 ^^^ w55
+  let w57 : BitVec 1 := w52 ^^^ w56
+  let w58 : BitVec 1 := (BitVec.extractLsb' 1 1 w4) ^^^ (BitVec.extractLsb' 3 1 w4)
+  let w59 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ (BitVec.extractLsb' 6 1 w4)
+  let w60 : BitVec 1 := w58 ^^^ w59
+  let w61 : BitVec 1 := (BitVec.extractLsb' 8 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w62 : BitVec 1 := (BitVec.extractLsb' 12 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w63 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w62
+  let w64 : BitVec 1 := w61 ^^^ w63
+  let w65 : BitVec 1 := w60 ^^^ w64
+  let w66 : BitVec 1 := w57 ^^^ w65
+  let w67 : BitVec 1 := (BitVec.extractLsb' 1 1 «data») ^^^ (BitVec.extractLsb' 5 1 «data»)
+  let w68 : BitVec 1 := (BitVec.extractLsb' 6 1 «data») ^^^ (BitVec.extractLsb' 9 1 «data»)
+  let w69 : BitVec 1 := w67 ^^^ w68
+  let w70 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ (BitVec.extractLsb' 12 1 «data»)
+  let w71 : BitVec 1 := (BitVec.extractLsb' 13 1 «data») ^^^ (BitVec.extractLsb' 14 1 «data»)
+  let w72 : BitVec 1 := w70 ^^^ w71
+  let w73 : BitVec 1 := w69 ^^^ w72
+  let w74 : BitVec 1 := (BitVec.extractLsb' 1 1 w4) ^^^ (BitVec.extractLsb' 2 1 w4)
+  let w75 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ (BitVec.extractLsb' 5 1 w4)
+  let w76 : BitVec 1 := w74 ^^^ w75
+  let w77 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w78 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ (BitVec.extractLsb' 13 1 w4)
+  let w79 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w78
+  let w80 : BitVec 1 := w77 ^^^ w79
+  let w81 : BitVec 1 := w76 ^^^ w80
+  let w82 : BitVec 1 := w73 ^^^ w81
+  let w83 : BitVec 1 := (BitVec.extractLsb' 2 1 «data») ^^^ (BitVec.extractLsb' 6 1 «data»)
+  let w84 : BitVec 1 := (BitVec.extractLsb' 7 1 «data») ^^^ (BitVec.extractLsb' 10 1 «data»)
+  let w85 : BitVec 1 := w83 ^^^ w84
+  let w86 : BitVec 1 := (BitVec.extractLsb' 11 1 «data») ^^^ (BitVec.extractLsb' 13 1 «data»)
+  let w87 : BitVec 1 := (BitVec.extractLsb' 14 1 «data») ^^^ (BitVec.extractLsb' 15 1 «data»)
+  let w88 : BitVec 1 := w86 ^^^ w87
+  let w89 : BitVec 1 := w85 ^^^ w88
+  let w90 : BitVec 1 := (BitVec.extractLsb' 2 1 w4) ^^^ (BitVec.extractLsb' 3 1 w4)
+  let w91 : BitVec 1 := (BitVec.extractLsb' 5 1 w4) ^^^ (BitVec.extractLsb' 6 1 w4)
+  let w92 : BitVec 1 := w90 ^^^ w91
+  let w93 : BitVec 1 := (BitVec.extractLsb' 8 1 w4) ^^^ (BitVec.extractLsb' 10 1 w4)
+  let w94 : BitVec 1 := (BitVec.extractLsb' 12 1 w4) ^^^ (BitVec.extractLsb' 14 1 w4)
+  let w95 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ w94
+  let w96 : BitVec 1 := w93 ^^^ w95
+  let w97 : BitVec 1 := w92 ^^^ w96
+  let w98 : BitVec 1 := w89 ^^^ w97
+  let w99 : BitVec 1 := (BitVec.extractLsb' 3 1 «data») ^^^ (BitVec.extractLsb' 7 1 «data»)
+  let w100 : BitVec 1 := (BitVec.extractLsb' 8 1 «data») ^^^ (BitVec.extractLsb' 11 1 «data»)
+  let w101 : BitVec 1 := w99 ^^^ w100
+  let w102 : BitVec 1 := (BitVec.extractLsb' 12 1 «data») ^^^ (BitVec.extractLsb' 14 1 «data»)
+  let w103 : BitVec 1 := (BitVec.extractLsb' 15 1 «data») ^^^ (BitVec.extractLsb' 0 1 w4)
+  let w104 : BitVec 1 := w102 ^^^ w103
+  let w105 : BitVec 1 := w101 ^^^ w104
+  let w106 : BitVec 1 := (BitVec.extractLsb' 3 1 w4) ^^^ (BitVec.extractLsb' 4 1 w4)
+  let w107 : BitVec 1 := (BitVec.extractLsb' 6 1 w4) ^^^ (BitVec.extractLsb' 7 1 w4)
+  let w108 : BitVec 1 := w106 ^^^ w107
+  let w109 : BitVec 1 := (BitVec.extractLsb' 9 1 w4) ^^^ (BitVec.extractLsb' 11 1 w4)
+  let w110 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w111 : BitVec 1 := (BitVec.extractLsb' 12 1 w4) ^^^ w110
+  let w112 : BitVec 1 := w109 ^^^ w111
+  let w113 : BitVec 1 := w108 ^^^ w112
+  let w114 : BitVec 1 := w105 ^^^ w113
+  let w115 : BitVec 1 := (BitVec.extractLsb' 4 1 «data») ^^^ (BitVec.extractLsb' 8 1 «data»)
+  let w116 : BitVec 1 := (BitVec.extractLsb' 9 1 «data») ^^^ (BitVec.extractLsb' 12 1 «data»)
+  let w117 : BitVec 1 := w115 ^^^ w116
+  let w118 : BitVec 1 := (BitVec.extractLsb' 13 1 «data») ^^^ (BitVec.extractLsb' 15 1 «data»)
+  let w119 : BitVec 1 := (BitVec.extractLsb' 0 1 w4) ^^^ (BitVec.extractLsb' 1 1 w4)
+  let w120 : BitVec 1 := w118 ^^^ w119
+  let w121 : BitVec 1 := w117 ^^^ w120
+  let w122 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ (BitVec.extractLsb' 5 1 w4)
+  let w123 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 8 1 w4)
+  let w124 : BitVec 1 := w122 ^^^ w123
+  let w125 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ (BitVec.extractLsb' 12 1 w4)
+  let w126 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ (BitVec.extractLsb' 14 1 w4)
+  let w127 : BitVec 1 := w125 ^^^ w126
+  let w128 : BitVec 1 := w124 ^^^ w127
+  let w129 : BitVec 1 := w121 ^^^ w128
+  let w130 : BitVec 1 := (BitVec.extractLsb' 5 1 «data») ^^^ (BitVec.extractLsb' 9 1 «data»)
+  let w131 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ (BitVec.extractLsb' 13 1 «data»)
+  let w132 : BitVec 1 := w130 ^^^ w131
+  let w133 : BitVec 1 := (BitVec.extractLsb' 14 1 «data») ^^^ (BitVec.extractLsb' 0 1 w4)
+  let w134 : BitVec 1 := (BitVec.extractLsb' 1 1 w4) ^^^ (BitVec.extractLsb' 2 1 w4)
+  let w135 : BitVec 1 := w133 ^^^ w134
+  let w136 : BitVec 1 := w132 ^^^ w135
+  let w137 : BitVec 1 := (BitVec.extractLsb' 5 1 w4) ^^^ (BitVec.extractLsb' 6 1 w4)
+  let w138 : BitVec 1 := (BitVec.extractLsb' 8 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w139 : BitVec 1 := w137 ^^^ w138
+  let w140 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ (BitVec.extractLsb' 13 1 w4)
+  let w141 : BitVec 1 := (BitVec.extractLsb' 14 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w142 : BitVec 1 := w140 ^^^ w141
+  let w143 : BitVec 1 := w139 ^^^ w142
+  let w144 : BitVec 1 := w136 ^^^ w143
+  let w145 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ (BitVec.extractLsb' 11 1 «data»)
+  let w146 : BitVec 1 := (BitVec.extractLsb' 6 1 «data») ^^^ w145
+  let w147 : BitVec 1 := (BitVec.extractLsb' 14 1 «data») ^^^ (BitVec.extractLsb' 15 1 «data»)
+  let w148 : BitVec 1 := (BitVec.extractLsb' 1 1 w4) ^^^ (BitVec.extractLsb' 2 1 w4)
+  let w149 : BitVec 1 := w147 ^^^ w148
+  let w150 : BitVec 1 := w146 ^^^ w149
+  let w151 : BitVec 1 := (BitVec.extractLsb' 3 1 w4) ^^^ (BitVec.extractLsb' 6 1 w4)
+  let w152 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w153 : BitVec 1 := w151 ^^^ w152
+  let w154 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ (BitVec.extractLsb' 12 1 w4)
+  let w155 : BitVec 1 := (BitVec.extractLsb' 14 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w156 : BitVec 1 := w154 ^^^ w155
+  let w157 : BitVec 1 := w153 ^^^ w156
+  let w158 : BitVec 1 := w150 ^^^ w157
+  let w159 : BitVec 1 := (BitVec.extractLsb' 4 1 «data») ^^^ (BitVec.extractLsb' 7 1 «data»)
+  let w160 : BitVec 1 := (BitVec.extractLsb' 0 1 «data») ^^^ w159
+  let w161 : BitVec 1 := (BitVec.extractLsb' 15 1 «data») ^^^ (BitVec.extractLsb' 0 1 w4)
+  let w162 : BitVec 1 := (BitVec.extractLsb' 8 1 «data») ^^^ w161
+  let w163 : BitVec 1 := w160 ^^^ w162
+  let w164 : BitVec 1 := (BitVec.extractLsb' 6 1 w4) ^^^ (BitVec.extractLsb' 7 1 w4)
+  let w165 : BitVec 1 := (BitVec.extractLsb' 2 1 w4) ^^^ w164
+  let w166 : BitVec 1 := (BitVec.extractLsb' 8 1 w4) ^^^ (BitVec.extractLsb' 12 1 w4)
+  let w167 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w168 : BitVec 1 := w166 ^^^ w167
+  let w169 : BitVec 1 := w165 ^^^ w168
+  let w170 : BitVec 1 := w163 ^^^ w169
+  let w171 : BitVec 1 := (BitVec.extractLsb' 5 1 «data») ^^^ (BitVec.extractLsb' 8 1 «data»)
+  let w172 : BitVec 1 := (BitVec.extractLsb' 1 1 «data») ^^^ w171
+  let w173 : BitVec 1 := (BitVec.extractLsb' 0 1 w4) ^^^ (BitVec.extractLsb' 1 1 w4)
+  let w174 : BitVec 1 := (BitVec.extractLsb' 9 1 «data») ^^^ w173
+  let w175 : BitVec 1 := w172 ^^^ w174
+  let w176 : BitVec 1 := (BitVec.extractLsb' 7 1 w4) ^^^ (BitVec.extractLsb' 8 1 w4)
+  let w177 : BitVec 1 := (BitVec.extractLsb' 3 1 w4) ^^^ w176
+  let w178 : BitVec 1 := (BitVec.extractLsb' 13 1 w4) ^^^ (BitVec.extractLsb' 14 1 w4)
+  let w179 : BitVec 1 := (BitVec.extractLsb' 9 1 w4) ^^^ w178
+  let w180 : BitVec 1 := w177 ^^^ w179
+  let w181 : BitVec 1 := w175 ^^^ w180
+  let w182 : BitVec 1 := (BitVec.extractLsb' 6 1 «data») ^^^ (BitVec.extractLsb' 9 1 «data»)
+  let w183 : BitVec 1 := (BitVec.extractLsb' 2 1 «data») ^^^ w182
+  let w184 : BitVec 1 := (BitVec.extractLsb' 1 1 w4) ^^^ (BitVec.extractLsb' 2 1 w4)
+  let w185 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ w184
+  let w186 : BitVec 1 := w183 ^^^ w185
+  let w187 : BitVec 1 := (BitVec.extractLsb' 8 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w188 : BitVec 1 := (BitVec.extractLsb' 4 1 w4) ^^^ w187
+  let w189 : BitVec 1 := (BitVec.extractLsb' 14 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w190 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w189
+  let w191 : BitVec 1 := w188 ^^^ w190
+  let w192 : BitVec 1 := w186 ^^^ w191
+  let w193 : BitVec 1 := (BitVec.extractLsb' 3 1 «data») ^^^ (BitVec.extractLsb' 7 1 «data»)
+  let w194 : BitVec 1 := (BitVec.extractLsb' 11 1 «data») ^^^ (BitVec.extractLsb' 2 1 w4)
+  let w195 : BitVec 1 := (BitVec.extractLsb' 10 1 «data») ^^^ w194
+  let w196 : BitVec 1 := w193 ^^^ w195
+  let w197 : BitVec 1 := (BitVec.extractLsb' 5 1 w4) ^^^ (BitVec.extractLsb' 9 1 w4)
+  let w198 : BitVec 1 := (BitVec.extractLsb' 3 1 w4) ^^^ w197
+  let w199 : BitVec 1 := (BitVec.extractLsb' 11 1 w4) ^^^ (BitVec.extractLsb' 15 1 w4)
+  let w200 : BitVec 1 := (BitVec.extractLsb' 10 1 w4) ^^^ w199
+  let w201 : BitVec 1 := w198 ^^^ w200
+  let w202 : BitVec 1 := w196 ^^^ w201
+  (w202 ++ w192 ++ w181 ++ w170 ++ w158 ++ w144 ++ w129 ++ w114 ++ w98 ++ w82 ++ w66 ++ w49 ++ w40 ++ w30 ++ w20 ++ w10)
 
 def ph_ring
     («rst» : BitVec 1) («valid» : BitVec 1) («cut» : BitVec 1) («ready» : BitVec 1) («wr» : BitVec 2) («rd» : BitVec 2) («count» : BitVec 2) («pos» : BitVec 8) : BitVec 1 × BitVec 1 × BitVec 1 × BitVec 1 × BitVec 1 × BitVec 2 × BitVec 2 × BitVec 2 × BitVec 8 :=

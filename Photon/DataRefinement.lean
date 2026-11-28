@@ -1,6 +1,6 @@
 import Photon.Checked
 import Photon.Data
-import Photon.Extracted
+import Photon.CRCMatrix
 
 namespace Photon
 
@@ -29,8 +29,8 @@ theorem bin_refines (a b c : BitVec 17) (wr next_wr : BitVec 2) (take sealNow h0
           | exact Prod.ext rfl (Prod.ext (adder b h0 h1) rfl)
           | exact Prod.ext rfl (Prod.ext rfl (adder c h0 h1))
 
-/-- The 32 unrolled RTL stages implement exactly one polynomial recurrence per wire bit. -/
+/-- The balanced parallel RTL implements exactly 32 serial polynomial steps. -/
 theorem crc_refines (crc : BitVec 16) (data : BitVec 32) :
-    Net.ph_crc crc data = crcStep crc data := by rfl
+    Net.ph_crc crc data = crcStep crc data := CRCMatrix.refines crc data
 
 end Photon
