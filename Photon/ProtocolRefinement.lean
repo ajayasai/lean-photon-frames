@@ -131,7 +131,18 @@ private theorem live_banks (w r n id : BitVec 2) (push pull : BitVec 1)
     (addr : w = advance r n) (rdOk : r ≠ 3) (countOk : n ≠ 3)
     (cap : push = 1 → n ≠ 2 ∨ pull = 1) (waits : id ∈ waiting r n)
     (stay : pull = 1 → id ≠ r) :
-    id ≠ w ∧ (push = 1 → id ≠ succ w) := by decide +revert
+    id ≠ w ∧ (push = 1 → id ≠ succ w) := by
+  by_cases zero : n = 0
+  · simp [waiting, zero] at waits
+  · by_cases single : n = 1
+    · have held : id = r := by simpa [waiting, zero, single] using waits
+      simp only [advance, succ] at *
+      bv_checked
+    · have held : id = r ∨ id = succ r := by
+        simpa only [waiting, ite_eq_right zero, ite_eq_right single, List.mem_cons, List.not_mem_nil,
+          or_false] using waits
+      simp only [advance, succ] at *
+      bv_checked
 
 /-- Even a second waiting frame sharing an edge with a trailer transfer is protected
     from writes to the active bank and from clearing the new active bank. -/
